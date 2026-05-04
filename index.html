@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TE AMO - Efecto Espectacular</title>
+    <style>
+        /* --- Importamos una fuente elegante --- */
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@600&display=swap');
+
+        :root {
+            /* Definimos las variables de color basadas en tu idea original */
+            --bg-oscuro: #7a090bdb;
+            --color-principal: #c00707; /* Un rosa/rojo vibrante */
+            --color-secundario: #ff07d6; /* Dorado para el borde */
+            --sombra-neon: 0 0 15px rgba(220, 213, 8, 0.7), 0 0 30px rgba(216, 27, 96, 0.5);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-oscuro);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden; /* Evita barras de desplazamiento por las partículas */
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* --- Contenedor de las Partículas (JS las crea aquí) --- */
+        #particle-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1; /* Detrás del texto */
+        }
+
+        /* --- Tu elemento original .Love_You, pero mejorado --- */
+        .Love_You {
+            /* Mantengo tus bases: */
+            position: absolute;
+            width: 90%; /* Ocupa el 90% del ancho */
+            max-width: 600px; /* Pero no se hace gigante en PC */
+            font-size: 3rem; /* Más grande para que impacte */
+            transform: translateX(-50%);
+            left: 50%; /* Necesario para el centrado con transform */
+            
+            /* Mejoras visuales ESPECTACULARES: */
+            background: rgba(22, 20, 21, 0.8); /* Fondo oscuro semi-transparente */
+            height: 120px; /* Un poco más alto para centrar el texto */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50px; /* Bordes muy redondeados */
+            z-index: 10; /* Por encima de las partículas */
+
+            /* --- El Borde Brillante (Efecto Neon) --- */
+            border: 2px solid var(--color-secundario);
+            box-shadow: 0 0 20px var(--color-secundario), 
+                        inset 0 0 15px rgba(255, 193, 7, 0.5);
+            
+            /* --- Animaciones --- */
+            animation: flotar 4s ease-in-out infinite, respirar-luz 2s infinite alternate;
+            
+            /* Asegurar que el texto sea legible */
+            text-align: center;
+            overflow: hidden; /* Para el destello */
+        }
+
+        /* --- Estilos específicos para el texto dentro --- */
+        .texto-principal {
+            font-family: 'Great Vibes', cursive; /* Fuente elegante manuscrita */
+            color: var(--color-principal);
+            text-shadow: var(--sombra-neon);
+            margin: 0 15px;
+        }
+
+        .texto-secundario {
+            font-size: 1.5rem;
+            color: #fff;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        /* --- Un destello de luz que cruza el panel --- */
+        .Love_You::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: destello 5s infinite;
+        }
+
+        /* =========================================
+           DEFINICIÓN DE LAS ANIMACIONES (Keyframes)
+           ========================================= */
+
+        /* 1. Flotación suave (arriba y abajo) */
+        @keyframes flotar {
+            0%, 100% { transform: translate(-50%, 0px); }
+            50% { transform: translate(-50%, -20px); }
+        }
+
+        /* 2. Respiración de luz (el brillo del borde pulsa) */
+        @keyframes respirar-luz {
+            0% { box-shadow: 0 0 15px var(--color-secundario); }
+            100% { box-shadow: 0 0 35px var(--color-secundario), inset 0 0 20px rgba(255, 193, 7, 0.8); }
+        }
+
+        /* 3. El destello que cruza */
+        @keyframes destello {
+            0% { left: -100%; }
+            20% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        /* 4. Animación para las partículas (JS) */
+        @keyframes particula-flota {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+        }
+
+        /* Estilo base de cada partícula */
+        .heart-particle {
+            position: absolute;
+            color: var(--color-principal);
+            font-size: 1.2rem;
+            opacity: 0;
+            user-select: none;
+            pointer-events: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="particle-container"></div>
+
+    <div class="Love_You">
+        <span class="texto-principal">Te Amo</span>
+        <span class="texto-secundario">Love You</span>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT PARA LAS PARTÍCULAS DEL FONDO ---
+        function createParticle() {
+            const container = document.getElementById('particle-container');
+            const particle = document.createElement('div');
+            
+            // Usamos un emoji de corazón como partícula
+            particle.innerHTML = '❤️'; 
+            particle.classList.add('heart-particle');
+            
+            // Posición horizontal aleatoria
+            particle.style.left = Math.random() * 100 + 'vw';
+            
+            // Posición vertical inicial aleatoria (cerca de la parte inferior)
+            particle.style.top = (Math.random() * 20 + 80) + 'vh';
+            
+            // Tamaño aleatorio para dar profundidad
+            const size = Math.random() * 1.5 + 0.5; // entre 0.5rem y 2rem
+            particle.style.fontSize = size + 'rem';
+            
+            // Variación sutil de color (algunas más rosadas, otras más rojas)
+            const hueShift = Math.random() * 20 - 10; // +/- 10 grados
+            particle.style.filter = `hue-rotate(${hueShift}deg)`;
+            
+            // Duración de la animación aleatoria para que no suban todas igual
+            const duration = Math.random() * 3 + 4; // entre 4 y 7 segundos
+            particle.style.animation = `particula-flota ${duration}s linear infinite`;
+            
+            // Retraso aleatorio para que no empiecen todas a la vez
+            particle.style.animationDelay = Math.random() * 5 + 's';
+
+            container.appendChild(particle);
+
+            // Limpieza: eliminamos la partícula después de que termine su animación para no saturar la memoria
+            setTimeout(() => {
+                particle.remove();
+            }, (duration + 5) * 1000); 
+        }
+
+        // Crear partículas iniciales
+        for (let i = 0; i < 30; i++) {
+            createParticle();
+        }
+
+        // Seguir creando partículas cada cierto tiempo
+        setInterval(createParticle, 300);
+
+    </script>
+</body>
+</html>
